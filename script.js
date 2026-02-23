@@ -16,27 +16,26 @@ hamburger.addEventListener('click', () => {
   const expanded = hamburger.getAttribute('aria-expanded') === 'true';
   hamburger.setAttribute('aria-expanded', String(!expanded));
 
-  // Toggle mobile nav
   let mobileNav = document.getElementById('mobile-nav');
   if (!mobileNav) {
     mobileNav = document.createElement('div');
     mobileNav.id = 'mobile-nav';
     mobileNav.style.cssText = `
       position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(10,10,10,0.98);
+      background: rgba(10,10,15,0.98);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 32px; z-index: 999;
       font-family: 'Playfair Display', serif;
     `;
-    const links = ['Inicio', 'Modelos', 'Nosotros', 'Testimonios', 'Contacto'];
-    const hrefs = ['#inicio', '#modelos', '#nosotros', '#testimonios', '#contacto'];
+    const links = ['Inicio', 'Drones', 'Servicios', 'Nosotros', 'Clientes', 'Contacto'];
+    const hrefs = ['#inicio', '#drones', '#servicios', '#nosotros', '#testimonios', '#contacto'];
     links.forEach((text, i) => {
       const a = document.createElement('a');
       a.href = hrefs[i];
       a.textContent = text;
-      a.style.cssText = `font-size: 2rem; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 0.05em; transition: color 0.3s;`;
-      a.addEventListener('mouseover', () => a.style.color = '#c9a84c');
-      a.addEventListener('mouseout', () => a.style.color = '#fff');
+      a.style.cssText = `font-size: 2rem; font-weight: 700; color: #f0f0ff; text-decoration: none; letter-spacing: 0.05em; transition: color 0.3s;`;
+      a.addEventListener('mouseover', () => a.style.color = '#00b4d8');
+      a.addEventListener('mouseout', () => a.style.color = '#f0f0ff');
       a.addEventListener('click', () => {
         mobileNav.remove();
         hamburger.setAttribute('aria-expanded', 'false');
@@ -44,7 +43,7 @@ hamburger.addEventListener('click', () => {
       mobileNav.appendChild(a);
     });
     const closeBtn = document.createElement('button');
-    closeBtn.textContent = '✕';
+    closeBtn.textContent = '\u2715';
     closeBtn.style.cssText = `
       position: absolute; top: 28px; right: 32px;
       background: none; border: none; color: #888; font-size: 1.5rem; cursor: pointer;
@@ -73,7 +72,7 @@ if (heroImg) {
    FADE-IN on scroll (IntersectionObserver)
 =========================== */
 const fadeEls = document.querySelectorAll(
-  '.stat-item, .model-card, .about-content, .about-img, .testimonial-card, .contact-info, .contact-form, .section-header'
+  '.stat-item, .model-card, .service-card, .about-content, .about-img, .testimonial-card, .contact-info, .contact-form, .section-header'
 );
 
 fadeEls.forEach(el => el.classList.add('fade-in'));
@@ -141,7 +140,6 @@ if (track && dotsContainer) {
   let currentDot = 0;
   let autoTimer;
 
-  // Create dots
   cards.forEach((_, i) => {
     const dot = document.createElement('button');
     dot.className = 'dot' + (i === 0 ? ' active' : '');
@@ -178,7 +176,6 @@ if (track && dotsContainer) {
 
   resetAuto();
 
-  // Update dot on manual scroll
   track.addEventListener('scroll', () => {
     const scrollLeft = track.scrollLeft;
     let closest = 0;
@@ -223,7 +220,6 @@ if (form) {
     submitBtn.textContent = 'Enviando...';
     submitBtn.disabled = true;
 
-    // Simulate async send
     setTimeout(() => {
       form.reset();
       submitBtn.textContent = 'Enviar Solicitud';
@@ -233,7 +229,6 @@ if (form) {
     }, 1200);
   });
 
-  // Remove error on input
   form.querySelectorAll('input, select, textarea').forEach(field => {
     field.addEventListener('input', () => field.classList.remove('error'));
   });
